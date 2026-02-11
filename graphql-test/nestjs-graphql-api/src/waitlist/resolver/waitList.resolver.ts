@@ -27,7 +27,8 @@ export class WaitListResolver {
 
    @Query(() => WaitListType, { name: 'getWaitlistStatus' })
   public async getWaitlistStatus(@Args('req') req: WaitListInput): Promise<WaitListType> {
-    const { email } = req;
+   const { email } = req;
+   this.logger.debug(`@Query(() => WaitListType, { name: 'getWaitlistStatus' })`);
    const status = this.waitlistService.getWaitlistStatus(email);
      if (status !== false) {
       return await { status } as WaitListType;
@@ -40,7 +41,7 @@ export class WaitListResolver {
   @Mutation(() => WaitListType, { name: 'toWaitlist' })
   // @UseGuards(AuthGuardJwtGql)
   public async ToWaitlist(@Args('req') req: WaitListInput ) {
-         
+    this.logger.debug(`@Mutation(() => WaitListType, { name: 'toWaitlist' })`);    
     const { email } = req;
     const isAdded = this.waitlistService.addToWaitlist(email);
     if (isAdded) {

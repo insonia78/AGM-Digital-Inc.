@@ -1,0 +1,19 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type WaitListType {
+  status: Int
+}
+
+type Query {
+  getWaitlistStatus(req: WaitListInput!): WaitListType!
+}
+
+input WaitListInput {
+  email: String!
+}
+
+type Mutation {
+  toWaitlist(req: WaitListInput!): WaitListType!
+}
